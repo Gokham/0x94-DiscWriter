@@ -1,0 +1,25 @@
+name: Windows Build
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile
+        shell: cmd
+        run: BUILD.bat
+      - name: SHA256
+        shell: powershell
+        run: Get-FileHash 0x94-DiscWriter.exe -Algorithm SHA256 | Format-List | Out-File SHA256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 0x94-DiscWriter-Windows
+          path: |
+            0x94-DiscWriter.exe
+            SHA256.txt
+            README.md
